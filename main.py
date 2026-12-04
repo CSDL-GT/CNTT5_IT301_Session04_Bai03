@@ -29,7 +29,7 @@ def check_menu():
         except ValueError as err:
             print(f"Lỗi: {err}")
     elif sub_choice == "2":
-        raw_body = input("9 chữ số đầu: ")
+        raw_body = input("Lỗi: Cần đúng 9 chữ số")
         cleaned_body = clean(raw_body)
         if len(cleaned_body) == 9 and cleaned_body.isdigit():
             digit = check_digit(cleaned_body)
@@ -46,7 +46,7 @@ def _receive_parcel(parcels):
     recipient = input("Người nhận: ")
     try:
         parcel = receive(parcels, raw_code, recipient)
-        print(f"Đã nhận đơn {parcel[0]} cho {parcel[1]}.")
+        print(f"Đã nhận {parcel[0]} cho {parcel[1]}. Có {len(parcels)} đơn.")
     except ValueError as err:
         print(f"Lỗi: {err}")
 
@@ -73,7 +73,7 @@ def _view_parcels(parcels):
         return
 
     for idx, parcel in enumerate(parcels, start=1):
-        print(f"{idx}. {parcel[0]} - {parcel[1]}")
+        print(f"{idx}. {parcel[0]} | {parcel[1]}")
 
 
 def main():
@@ -93,6 +93,7 @@ def main():
         elif choice == "4":
             _view_parcels(parcels)
         elif choice == "5":
+            print("Đã đóng ca nhận hàng. Tạm biệt!")
             break
         else:
             print("Lựa chọn không hợp lệ, vui lòng nhập số từ 1 đến 5.")
